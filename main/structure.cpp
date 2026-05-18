@@ -66,8 +66,9 @@ State stateMachine(State currentState, StateData *motorData) {
 
     case REVERSING: {
         for (int i = 0; i < NUM_FINGERS; i++) {
-            motorData->motors[i] = potToAngle(analogRead(potPins[i]));
-            motorData->servos[i].write(motorData->motors[i]);
+            int angle = potToAngle(analogRead(potPins[i])) - 1;
+            motorData->motors[i] = angle;
+            motorData->servos[i].write(angle);
 
         }
         break;

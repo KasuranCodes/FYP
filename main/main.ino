@@ -73,7 +73,7 @@ void loop() {
                         currentState = MOVING_TO_TARGET;
                         strcpy(reason, "Going Home");
                     }
-                    else if (lastPot == pot & motorData.lastState == MOVING_TO_TARGET) {
+                    else if (lastPot - 2 < pot && pot < lastPot + 2 & motorData.lastState == MOVING_TO_TARGET) {
                         currentState = REVERSING;
                         allowed = 0;
                         strcpy(reason, "Stuck :(");
